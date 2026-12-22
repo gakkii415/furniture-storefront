@@ -350,14 +350,8 @@ Yesの場合、装飾を追加する前に、構成、情報階層、コンテ�
 
 ## Project Direction
 
-- Product / users / primary task:
-- Context of use / target devices:
-- Desired impression:
-- Information density / hierarchy:
-- Reference products / source URLs:
-- Selected reference dimensions / what to borrow:
-- What not to copy / avoid:
-- Structural direction:
-- Typography / color / spacing / shape direction:
-- Motion / responsive direction:
-- Durable design decisions:
+- 住まいや公共空間のために家具を選ぶ人が、室内と物の両方のスケールから一点を選ぶ。英語、PCとスマートフォン両対応。
+- 参照した FRAMA（https://framacph.com/）は、暖色の家具写真を横幅いっぱいに敷き、左上に白い見出しを重ね、16pxの操作文字を水平に並べ、角の立った細い罫線で操作を区切る。写真と小さな操作文字の対比を重視する。上部の告知帯、初回の配送先モーダルは設けない。
+- 指定のJuice案に従い、商品写真の上にロゴとナビを重ねる。等分、3対1、1対3の写真の組で空間とディテールを行き来する。写真は角丸や影なしで枠いっぱいにトリミング。中央の商品列だけ小さな視差を使う。
+- DM Sans 300。PCの表題72px、ロゴ48px、説明18px。白地、黒 #050505、補助文字 #777、境界は黒22%の1px。写真上は白。左右16px、写真間16px、キャプションまで13px。区切りは110〜210pxの余白。
+- 700px以下は表題40px、説明14px、左右12px。写真の組は縦に、商品比較は2列。動きの低減設定を優先する。

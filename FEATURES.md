@@ -46,11 +46,6 @@
 
 ## Project Feature Maturity
 
-- Product / users / core outcome:
-- Current maturity:
-- Core feature set / completion criteria:
-- Next target state:
-- Expansion Set:
-- Deferred or rejected items / reasons:
-- Important flows / states / data decisions:
-- Durable feature decisions:
+- 写真や記事から商品を開き、検索・絞り込み・保存・数量変更・デモ注文まで試せる静的サイト。詳細や記事のリンクは共有可能。
+- 商品と仕上げの組ごとに保存・集計する。保存リストとカートはブラウザ内のみ。デモ完了でカートだけ空にする。
+- 実店舗、アカウント認証、受注・決済は対象外。

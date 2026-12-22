@@ -48,12 +48,6 @@
 
 ## Project Content Maturity
 
-- Content value / audience / use context:
-- Content types / structure / quality bar:
-- Current maturity / coverage / depth:
-- Core content set / completion criteria:
-- Next target state:
-- Expansion Set:
-- Deferred or rejected areas / reasons:
-- Sources / freshness / maintenance:
-- Durable content decisions:
+- 英語の家具コンセプトストア。写真の中に見える光、手触り、接合部を起点に、空間と物の関係を具体的に書く。
+- 読み物は設計者のプロフィール、製作工程、空間事例から関連作品へつなぐ。商品には仕上げ、寸法、素材、手入れ、デモ価格を併記する。
+- 作品、人物、価格、寸法は企画用の設定であることを明示する。実在の販売拠点や連絡先を推測しない。

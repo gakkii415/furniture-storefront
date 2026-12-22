@@ -1,98 +1,1251 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FORM — Objects for Living.</title>
-  <meta name="description" content="Discover furniture by FORM, an architect-founded design house. Explore the collection, meet the designers and look inside the workshop.">
-  <link rel="preload" as="image" media="(min-width:651px)" href="assets/hero.webp">
-  <link rel="preload" as="font" type="font/ttf" href="assets/newsreader-400-normal.ttf" crossorigin>
-  <link rel="stylesheet" href="form.css">
-  <script defer src="form.js"></script>
+  <meta name="description" content="Objects for Living. Explore FORM’s Monolith collection, the architecture behind each piece and the designers who shaped it.">
+  <link rel="preload" href="assets/dm-sans-light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+  <style>
+    @font-face {
+      font-family: 'DM Sans';
+      font-weight: 300;
+      font-display: swap;
+      src: url('assets/dm-sans-light.ttf') format('truetype');
+    }
+    :root {
+      --ground: #ffffff;
+      --ink: #050505;
+      --on-photo: #ffffff;
+      --muted: #777777;
+      --rule: rgba(5, 5, 5, 0.22);
+
+      --tone-hero: #e3e1db;
+      --tone-hero-fallback: #aaa8a0;
+      --tone-chair: #e9e7e0;
+      --tone-collection: #e1dfd7;
+      --tone-lamp: #e5e3dd;
+      --tone-product-left: #d2cec3;
+      --tone-product-right: #eae8e2;
+      --tone-stories: #e6e4dd;
+
+      --margin: 16px;
+      --gutter: 16px;
+      --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-firm: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--ground);
+      color: var(--ink);
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .hero a:focus-visible,
+    .hero button:focus-visible {
+      outline-color: var(--on-photo);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    /* =========================================
+       HERO & NAVIGATION
+       ========================================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 768px;
+      background-color: var(--tone-hero);
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      background-color: var(--tone-hero-fallback);
+      overflow: hidden;
+    }
+
+    .hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      will-change: transform;
+    }
+
+    /* Subtle protective scrims for white typography over photography */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero::before {
+      top: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(5, 5, 5, 0.28), rgba(5, 5, 5, 0));
+    }
+
+    .hero::after {
+      bottom: 0;
+      height: 180px;
+      background: linear-gradient(to top, rgba(5, 5, 5, 0.34), rgba(5, 5, 5, 0));
+    }
+
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 62px;
+      padding: 11px var(--margin);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 3;
+      color: var(--on-photo);
+    }
+
+    .nav__brand {
+      font-size: 48px;
+      line-height: 48px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      color: var(--on-photo);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .nav__right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0 22px;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0 22px;
+      list-style: none;
+    }
+
+    .nav__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 300;
+      color: var(--on-photo);
+    }
+
+    .nav__link-text {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav__link-text::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--on-photo);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 200ms var(--ease-out-firm);
+    }
+
+    .nav__link:hover .nav__link-text::after,
+    .nav__link:focus-visible .nav__link-text::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav__chevron {
+      width: 14px;
+      height: 14px;
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav__icons {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav__icon-btn {
+      background: none;
+      border: none;
+      color: var(--on-photo);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: 0 -11px;
+      padding: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .nav__icon-btn:hover {
+      opacity: 0.72;
+    }
+
+    .nav__icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .hero__title-wrap {
+      position: absolute;
+      left: var(--margin);
+      bottom: 20px;
+      right: var(--margin);
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hero__title {
+      display: inline-block;
+      font-size: 72px;
+      line-height: 76px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      color: var(--on-photo);
+      will-change: transform, opacity;
+    }
+
+    /* =========================================
+       GALLERY WALL SECTIONS
+       ========================================= */
+    .wall {
+      width: 100%;
+      background-color: var(--ground);
+    }
+
+    .block {
+      width: 100%;
+      padding-left: var(--margin);
+      padding-right: var(--margin);
+    }
+
+    .block--chair-pair {
+      margin-top: 110px;
+    }
+
+    .block--collection-pair {
+      margin-top: 118px;
+    }
+
+    .block--lamp-pair {
+      margin-top: 118px;
+    }
+
+    .block--product-row {
+      margin-top: 196px;
+    }
+
+    .block--explore {
+      margin-top: 194px;
+    }
+
+    .block--stories-pair {
+      margin-top: 118px;
+    }
+
+    .block--read {
+      margin-top: 116px;
+    }
+
+    /* Grid Splits */
+    .pair {
+      display: grid;
+      gap: var(--gutter);
+      align-items: start;
+    }
+
+    .pair--equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pair--wide-narrow {
+      grid-template-columns: 3fr 1fr;
+    }
+
+    .pair--narrow-wide {
+      grid-template-columns: 1fr 3fr;
+    }
+
+    /* Framed Photograph & Caption */
+    .piece {
+      display: block;
+      width: 100%;
+    }
+
+    .piece__frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--tone-chair);
+    }
+
+    .piece__frame--square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .piece__frame--wide {
+      aspect-ratio: 3 / 2;
+    }
+
+    .piece__frame--chair { background-color: var(--tone-chair); }
+    .piece__frame--collection { background-color: var(--tone-collection); }
+    .piece__frame--lamp { background-color: var(--tone-lamp); }
+    .piece__frame--stories { background-color: var(--tone-stories); }
+    .piece__frame--product-left { background-color: var(--tone-product-left); }
+    .piece__frame--product-right { background-color: var(--tone-product-right); }
+
+    .piece__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms var(--ease-out-firm);
+      will-change: transform;
+    }
+
+    .piece:hover .piece__img {
+      transform: scale(1.02);
+    }
+
+    .piece__caption {
+      margin-top: 13px;
+      color: var(--ink);
+    }
+
+    .piece__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .piece__title,
+    .piece__num {
+      font-size: 18px;
+      line-height: 21px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .piece__title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .piece__title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 250ms var(--ease-out-firm);
+    }
+
+    .piece:hover .piece__title::after,
+    .piece:focus-visible .piece__title::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .piece__num {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .piece__body {
+      margin-top: 7px;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 600px;
+    }
+
+    /* =========================================
+       PRODUCT ROW (CENTRED 672px FRAMES)
+       ========================================= */
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 672px));
+      justify-content: center;
+      gap: var(--gutter);
+    }
+
+    .product-row .piece__frame {
+      aspect-ratio: 672 / 538;
+    }
+
+    .product-row .piece__caption {
+      margin-top: 68px;
+    }
+
+    /* Parallax image slightly oversized inside frame so it never exposes edges */
+    .product-row .piece__img-parallax {
+      width: 100%;
+      height: calc(100% + 40px);
+      margin-top: -20px;
+      will-change: transform;
+      transition: none;
+    }
+
+    .product-row .piece:hover .piece__img {
+      transform: scale(1.02);
+    }
+
+    /* =========================================
+       STATEMENTS
+       ========================================= */
+    .statement {
+      width: 100%;
+    }
+
+    .statement__rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+    }
+
+    .statement__link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 5px;
+      padding: 6px 12px 6px 0;
+      color: var(--ink);
+    }
+
+    .statement__text {
+      font-size: 72px;
+      line-height: 76px;
+      font-weight: 300;
+      letter-spacing: -1.8px;
+      color: var(--ink);
+    }
+
+    .statement__arrow {
+      width: 42px;
+      height: 42px;
+      margin-left: 22px;
+      flex-shrink: 0;
+      color: var(--ink);
+      transition: transform 220ms var(--ease-out-firm);
+    }
+
+    .statement__link:hover .statement__arrow,
+    .statement__link:focus-visible .statement__arrow {
+      transform: translateX(8px);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .footer {
+      width: 100%;
+      margin-top: 210px;
+      padding: 0 var(--margin) 24px;
+      background-color: var(--ground);
+    }
+
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 20px;
+    }
+
+    .footer__link {
+      position: relative;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .footer__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 200ms var(--ease-out-firm);
+    }
+
+    .footer__link:hover::after,
+    .footer__link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .footer__tagline {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 300;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .footer__legal {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       MOTION STATES (APPLIED ONLY WHEN JS READY)
+       ========================================= */
+    .js-motion .hero__img {
+      transform: scale(1.04);
+      transition: transform 1200ms var(--ease-out-soft);
+    }
+
+    .js-motion.is-loaded .hero__img {
+      transform: scale(1);
+    }
+
+    .js-motion .nav {
+      opacity: 0;
+      transition: opacity 500ms ease 300ms;
+    }
+
+    .js-motion.is-loaded .nav {
+      opacity: 1;
+    }
+
+    .js-motion .hero__title {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: transform 800ms var(--ease-out-soft) 500ms, opacity 800ms var(--ease-out-soft) 500ms;
+    }
+
+    .js-motion.is-loaded .hero__title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll reveals for pair frames */
+    .js-motion [data-reveal="frame"] .piece__frame {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 900ms var(--ease-out-soft);
+    }
+
+    .js-motion [data-reveal="frame"] .piece__img {
+      transform: scale(1.03);
+      transition: transform 900ms var(--ease-out-soft);
+    }
+
+    .js-motion [data-reveal="frame"] .piece__caption {
+      opacity: 0;
+      transition: opacity 450ms ease 200ms;
+    }
+
+    .js-motion [data-reveal="frame"][data-delay="150"] .piece__frame,
+    .js-motion [data-reveal="frame"][data-delay="150"] .piece__img {
+      transition-delay: 150ms;
+    }
+
+    .js-motion [data-reveal="frame"][data-delay="150"] .piece__caption {
+      transition-delay: 350ms;
+    }
+
+    .js-motion [data-reveal="frame"].is-visible .piece__frame {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .js-motion [data-reveal="frame"].is-visible .piece__img {
+      transform: scale(1);
+    }
+
+    .js-motion [data-reveal="frame"].is-visible .piece__caption {
+      opacity: 1;
+    }
+
+    /* Restore crisp hover zoom after reveal */
+    .js-motion [data-reveal="frame"].is-settled .piece__img {
+      transition: transform 250ms var(--ease-out-firm);
+    }
+
+    .js-motion [data-reveal="frame"].is-settled:hover .piece__img {
+      transform: scale(1.02);
+    }
+
+    /* Statement hairline + words reveal */
+    .js-motion [data-reveal="statement"] .statement__rule {
+      transform: scaleX(0);
+      transition: transform 800ms var(--ease-out-soft);
+    }
+
+    .js-motion [data-reveal="statement"] .statement__link {
+      opacity: 0;
+      transition: opacity 400ms ease 450ms;
+    }
+
+    .js-motion [data-reveal="statement"].is-visible .statement__rule {
+      transform: scaleX(1);
+    }
+
+    .js-motion [data-reveal="statement"].is-visible .statement__link {
+      opacity: 1;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 1100px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav__right {
+        row-gap: 4px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --margin: 12px;
+        --gutter: 8px;
+      }
+
+      .hero__img { object-position: 78% center; }
+
+      .hero {
+        height: 560px;
+      }
+
+      .nav {
+        min-height: 110px;
+        align-items: flex-start;
+        padding: 12px var(--margin);
+      }
+
+      .nav__brand {
+        font-size: 32px;
+        line-height: 32px;
+        letter-spacing: -1.2px;
+        min-height: 36px;
+      }
+
+      .nav__right {
+        max-width: 260px;
+        gap: 4px 12px;
+      }
+
+      .nav__links {
+        gap: 0 12px;
+      }
+
+      .nav__link {
+        font-size: 11px;
+        line-height: 16px;
+        min-height: 28px;
+      }
+
+      .nav__chevron {
+        width: 10px;
+        height: 10px;
+        margin-left: 3px;
+      }
+
+      .nav__icons {
+        gap: 12px;
+      }
+
+      .nav__icon-btn {
+        width: 32px;
+        height: 32px;
+        margin: 0 -7px;
+      }
+
+      .nav__icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero__title {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: -1px;
+      }
+
+      .block--chair-pair { margin-top: 72px; }
+      .block--collection-pair { margin-top: 76px; }
+      .block--lamp-pair { margin-top: 76px; }
+      .block--product-row { margin-top: 88px; }
+      .block--explore { margin-top: 84px; }
+      .block--stories-pair { margin-top: 76px; }
+      .block--read { margin-top: 76px; }
+
+      .pair--equal,
+      .pair--wide-narrow,
+      .pair--narrow-wide {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .piece__caption {
+        margin-top: 10px;
+      }
+
+      .piece__title,
+      .piece__num,
+      .piece__body {
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      .product-row {
+        width: 85%;
+        margin-left: auto;
+        margin-right: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gutter);
+      }
+
+      .product-row .piece__caption {
+        margin-top: 16px;
+      }
+
+      .product-row .piece__header {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .product-row .piece__num {
+        text-align: left;
+      }
+
+      .statement__text {
+        font-size: 34px;
+        line-height: 38px;
+        letter-spacing: -1px;
+      }
+
+      .statement__arrow {
+        width: 25px;
+        height: 25px;
+        margin-left: 12px;
+      }
+
+      .footer {
+        margin-top: 90px;
+      }
+
+      .footer__links {
+        gap: 6px 14px;
+      }
+
+      .footer__link,
+      .footer__tagline {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .footer__legal {
+        font-size: 10px;
+        line-height: 14px;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+       ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .js-motion .hero__img,
+      .js-motion .nav,
+      .js-motion .hero__title,
+      .js-motion [data-reveal="frame"] .piece__frame,
+      .js-motion [data-reveal="frame"] .piece__img,
+      .js-motion [data-reveal="frame"] .piece__caption,
+      .js-motion [data-reveal="statement"] .statement__rule,
+      .js-motion [data-reveal="statement"] .statement__link {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+
+      .nav__link-text::after,
+      .piece__title::after,
+      .footer__link::after,
+      .statement__arrow,
+      .piece__img {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body id="top">
-  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
-    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3"/></symbol>
-  </svg>
-  <a href="#collection" class="skip">Skip to collection</a>
-  <header>
-    <a class="logo" href="#top" aria-label="Form home">FORM</a>
-    <nav aria-label="Main">
-      <a href="#collection">Collection</a>
-      <a href="#materials">Materials</a>
-      <a href="#designers">Designers</a>
-      <a href="#studio">Our Studio</a>
-    </nav>
-    <div class="tools">
-      <button data-open="search" aria-label="Search"><svg><use href="#search"/></svg></button>
-      <button data-open="bag" aria-label="Shopping bag"><svg><use href="#bag"/></svg><span id="count">(0)</span></button>
-      <button data-open="menu" class="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button>
+<body>
+  <header class="hero" id="top">
+    <div class="hero__media">
+      <img
+        class="hero__img"
+        src="assets/0.jpg"
+        alt="A sculptural dome-shaped Monolith Table Lamp with a finely ribbed translucent pale shade and tightly woven dark-cord base standing on a round pale stone tabletop in a quiet plaster-walled room"
+        fetchpriority="high"
+      >
     </div>
-  </header>
-  <main>
-    <section class="hero" aria-label="Furniture in three interiors" aria-roledescription="carousel">
-      <div class="scene active"><picture><source media="(max-width:650px)" srcset="assets/chair-portrait.webp"><img src="assets/hero.webp" alt="A walnut armchair with ivory bouclé upholstery in the late afternoon sun" fetchpriority="high"></picture></div>
-      <div class="scene coast" role="img" aria-label="A travertine coffee table overlooking the sea" aria-hidden="true"></div>
-      <div class="scene dusk" role="img" aria-label="A walnut credenza with an opal glass lamp at dusk" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <h1>Objects for<br><em>Living.</em></h1>
-        <a class="line" href="#collection">Explore the collection <svg><use href="#arrow"/></svg></a>
-      </div>
-      <div class="controls">
-        <div class="pager">
-          <button class="circle" aria-label="Previous room" data-step="-1"><svg class="back"><use href="#arrow"/></svg></button>
-          <button class="circle" aria-label="Next room" data-step="1"><svg><use href="#arrow"/></svg></button>
-          <span id="position">01</span><span class="track"></span><span>03</span>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="#top" aria-label="FORM Home">FORM</a>
+
+      <div class="nav__right">
+        <ul class="nav__links">
+          <li>
+            <a class="nav__link" href="#collections">
+              <span class="nav__link-text">Collections</span>
+              <svg class="nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+          </li>
+          <li><a class="nav__link" href="#about"><span class="nav__link-text">About</span></a></li>
+          <li><a class="nav__link" href="#projects"><span class="nav__link-text">Projects</span></a></li>
+          <li><a class="nav__link" href="#journal"><span class="nav__link-text">Journal</span></a></li>
+          <li><a class="nav__link" href="#stores"><span class="nav__link-text">Stores</span></a></li>
+          <li><a class="nav__link" href="#contact"><span class="nav__link-text">Contact</span></a></li>
+        </ul>
+
+        <div class="nav__icons">
+          <button class="nav__icon-btn" type="button" aria-label="Search" data-page="search">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.2" y1="16.2" x2="21" y2="21"></line>
+            </svg>
+          </button>
+          <button class="nav__icon-btn" type="button" aria-label="Account" data-page="account">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c1.6-3.6 4.5-5 8-5s6.4 1.4 8 5"></path>
+            </svg>
+          </button>
+          <button class="nav__icon-btn" type="button" aria-label="Shopping Cart" data-page="cart">
+            <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5h2.5l2.2 10.5h10.8l2-7.5H6.2"></path>
+              <circle cx="9.5" cy="19.5" r="1.2"></circle>
+              <circle cx="17.5" cy="19.5" r="1.2"></circle>
+            </svg>
+          </button>
         </div>
-        <button id="featured" data-item="0"><span aria-live="polite">Arc Lounge Chair</span><span class="circle"><svg><use href="#plus"/></svg></span></button>
+      </div>
+    </nav>
+
+    <h1 class="hero__title-wrap">
+      <a class="hero__title" href="#ivory">Monolith Table Lamp</a>
+    </h1>
+  </header>
+
+  <main class="wall">
+    <!-- Chair Pair -->
+    <section class="block block--chair-pair" id="monolith-armchair" aria-label="Monolith Armchair">
+      <div class="pair pair--equal">
+        <a class="piece" href="#chair" data-reveal="frame">
+          <div class="piece__frame piece__frame--square piece__frame--chair">
+            <img
+              class="piece__img"
+              src="assets/1.jpg"
+              alt="Mustard-yellow bouclé Monolith Armchair seen straight on with curved wooden armrests and four flat rectangular wooden legs on a warm off-white ground"
+              decoding="async"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Armchair</span>
+              <span class="piece__num">01</span>
+            </div>
+            <p class="piece__body">A compact yet comfortable armchair, designed for both public and private spaces.</p>
+          </div>
+        </a>
+
+        <a class="piece" href="#chair" data-reveal="frame" data-delay="150">
+          <div class="piece__frame piece__frame--square piece__frame--chair">
+            <img
+              class="piece__img"
+              src="assets/2.jpg"
+              alt="Close architectural detail of the mustard-yellow bouclé armchair showing the broad wooden armrest meeting the rounded back"
+              decoding="async"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Armchair</span>
+              <span class="piece__num">02</span>
+            </div>
+            <p class="piece__body">View Product</p>
+          </div>
+        </a>
       </div>
     </section>
-    <section id="collection" class="section">
-      <div class="heading"><h2>Selected Objects</h2><button class="line" data-open="collection">Filter collection <svg><use href="#arrow"/></svg></button></div>
-      <div id="products" class="grid"></div>
-    </section>
-    <section id="materials" class="section">
-      <div class="heading"><h2>Material &amp; Craft</h2></div>
-      <div class="features">
-        <button data-story="0"><span class="image story q0" role="img" aria-label="Sanding the walnut rail by hand"></span>
-          <span class="topic">01 &nbsp; / &nbsp; Walnut</span><span class="title">A curve shaped by hand <svg><use href="#arrow"/></svg></span></button>
-        <button data-story="1"><span class="image story q1" role="img" aria-label="Layers of cut travertine in sunlight"></span>
-          <span class="topic">02 &nbsp; / &nbsp; Travertine</span><span class="title">The weight of stone <svg><use href="#arrow"/></svg></span></button>
+
+    <!-- Collection Pair (3:1 wide-narrow) -->
+    <section class="block block--collection-pair" id="collection-wall" aria-label="Collections and Material Story">
+      <div class="pair pair--wide-narrow">
+        <a class="piece" href="#collections" data-reveal="frame">
+          <div class="piece__frame piece__frame--wide piece__frame--collection">
+            <img
+              class="piece__img"
+              src="assets/3.jpg"
+              alt="Sunlit architectural living room with tall white-framed windows, grey sofa, low glass coffee table, white and mustard bouclé armchairs, stone side table, and branching floor lamp"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Collections</span>
+            </div>
+            <p class="piece__body">Discover the complete collection of furniture.</p>
+          </div>
+        </a>
+
+        <a class="piece" href="#material-story" data-reveal="frame" data-delay="150">
+          <div class="piece__frame piece__frame--square piece__frame--collection">
+            <img
+              class="piece__img"
+              src="assets/4.jpg"
+              alt="Tight close-up of warm ivory leather upholstery with a round brass push-button stud in soft raking light"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Material Story</span>
+            </div>
+            <p class="piece__body">Setting brass into leather, one fold at a time.</p>
+          </div>
+        </a>
       </div>
     </section>
-    <section id="designers" class="section">
-      <div class="heading"><h2>The Designers</h2></div>
-      <div class="profiles">
-        <button data-person="0"><span class="image story q2" role="img" aria-label="Portrait of Emi Nara"></span>
-          <span><span class="title">Emi Nara</span><span class="topic">Architect, Tokyo</span><span class="line">View profile <svg><use href="#arrow"/></svg></span></span></button>
-        <button data-person="1"><span class="image story q3" role="img" aria-label="Portrait of Luca Orsi"></span>
-          <span><span class="title">Luca Orsi</span><span class="topic">Architect, Milan</span><span class="line">View profile <svg><use href="#arrow"/></svg></span></span></button>
+
+    <!-- Lamp Pair (1:3 narrow-wide) -->
+    <section class="block block--lamp-pair" id="monolith-lamp" aria-label="Monolith Floor Lamp">
+      <div class="pair pair--narrow-wide">
+        <a class="piece" href="#floor" data-reveal="frame">
+          <div class="piece__frame piece__frame--square piece__frame--lamp">
+            <img
+              class="piece__img"
+              src="assets/5.jpg"
+              alt="Close crop of a branching floor lamp with thin dark metal arms ending in white spherical shades against a pale plaster wall"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Floor Lamp</span>
+              <span class="piece__num">02</span>
+            </div>
+            <p class="piece__body">View Product</p>
+          </div>
+        </a>
+
+        <a class="piece" href="#black" data-reveal="frame" data-delay="150">
+          <div class="piece__frame piece__frame--wide piece__frame--lamp">
+            <img
+              class="piece__img"
+              src="assets/6.jpg"
+              alt="Quiet architectural corner with a small round stone side table on slender brass legs carrying a compact black dome lamp against a textured plaster wall"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Table Lamp</span>
+              <span class="piece__num">01</span>
+            </div>
+            <p class="piece__body">A dark woven base and a metal dome frame a pool of light.</p>
+          </div>
+        </a>
       </div>
     </section>
-    <section id="studio">
-      <div class="interior" role="img" aria-label="An oval table next to a linen sofa beneath a window facing the sea"></div>
-      <div><h2>Our Studio</h2>
-        <p>FORM began with two architects and a room that was almost finished. The windows framed a view of the sea. Every chair they brought in sat just a little too high.</p>
-        <p>Emi Nara and Luca Orsi drew a lower one. Today, each piece still begins with a floor plan, a sightline and a question about how a room will be lived in.</p>
-        <button data-item="0" class="line">Discover the Arc chair <svg><use href="#arrow"/></svg></button>
+
+    <!-- Product Row (Centred 672x538 portraits with scroll parallax) -->
+    <section class="block block--product-row" id="objects" aria-label="Featured Objects">
+      <div class="product-row" data-parallax-row>
+        <a class="piece" href="#chair">
+          <div class="piece__frame piece__frame--product-left">
+            <div class="piece__img-parallax" data-parallax-target>
+              <img
+                class="piece__img"
+                src="assets/7.jpg"
+                alt="Complete mustard-yellow bouclé Monolith Armchair centred on a softly lit neutral stone studio ground"
+                loading="lazy"
+              >
+            </div>
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Armchair</span>
+              <span class="piece__num">01</span>
+            </div>
+            <p class="piece__body">Solid wood arms curve around a seat in ochre bouclé.</p>
+          </div>
+        </a>
+
+        <a class="piece" href="#black">
+          <div class="piece__frame piece__frame--product-right">
+            <div class="piece__img-parallax" data-parallax-target>
+              <img
+                class="piece__img"
+                src="assets/8.jpg"
+                alt="Compact black dome table lamp on its dark woven cylindrical base standing on a round pale stone tabletop against an ivory wall"
+                loading="lazy"
+              >
+            </div>
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Table Lamp</span>
+              <span class="piece__num">01</span>
+            </div>
+            <p class="piece__body">A black shade directs light down onto the table.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Explore Collection Statement -->
+    <section class="block block--explore" id="explore-collection" aria-label="Explore Collection">
+      <div class="statement" data-reveal="statement">
+        <div class="statement__rule" aria-hidden="true"></div>
+        <a class="statement__link" href="#collections">
+          <span class="statement__text">Explore Collection</span>
+          <svg class="statement__arrow" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" y1="12" x2="39" y2="12"></line>
+            <polyline points="31 4 39 12 31 20"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Stories Pair (3:1 wide-narrow) -->
+    <section class="block block--stories-pair" id="stories" aria-label="Journal Stories">
+      <div class="pair pair--wide-narrow">
+        <a class="piece" href="#story-01" data-reveal="frame">
+          <div class="piece__frame piece__frame--wide piece__frame--stories">
+            <img
+              class="piece__img"
+              src="assets/9.jpg"
+              alt="Calm architectural interior with tall vertical pale timber slats, a broad timber door, low timber bench, pale rug, and a ribbed dark stone vessel holding dry stems"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith</span>
+              <span class="piece__num">01</span>
+            </div>
+            <p class="piece__body">Inside the timber-lined entrance hall with the architects of FORM.</p>
+          </div>
+        </a>
+
+        <a class="piece" href="#table" data-reveal="frame" data-delay="150">
+          <div class="piece__frame piece__frame--square piece__frame--stories">
+            <img
+              class="piece__img"
+              src="assets/10.jpg"
+              alt="Dark-topped round side table on slim angled black metal legs beside a pale timber cupboard with a small dark ribbed vessel on top"
+              loading="lazy"
+            >
+          </div>
+          <div class="piece__caption">
+            <div class="piece__header">
+              <span class="piece__title">Monolith Side Table</span>
+              <span class="piece__num">02</span>
+            </div>
+            <p class="piece__body">View Product</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Read Story Statement -->
+    <section class="block block--read" id="read" aria-label="Read Story">
+      <div class="statement" data-reveal="statement">
+        <div class="statement__rule" aria-hidden="true"></div>
+        <a class="statement__link" href="#story-01">
+          <span class="statement__text">Read Story</span>
+          <svg class="statement__arrow" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" y1="12" x2="39" y2="12"></line>
+            <polyline points="31 4 39 12 31 20"></polyline>
+          </svg>
+        </a>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="bottom"><a class="logo" href="#top">FORM</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
-    <div class="bottom"><span>© FORM &nbsp; <!-- app-version:start --><small id="app-version">v2</small><!-- app-version:end --></span>
-      <button data-open="about">About this concept store</button></div>
-  </footer>
-  <dialog aria-labelledby="panel-title">
-    <div class="bar">
-      <button type="button" class="return" aria-label="Go back" hidden><svg class="back"><use href="#arrow"/></svg></button>
-      <h2 id="panel-title" tabindex="-1"></h2>
-      <button type="button" class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+
+  <footer class="footer" id="footer">
+    <div class="footer__links">
+      <a class="footer__link" href="#designers">Designers</a>
+      <a class="footer__link" href="#journal">Journal</a>
+      <span class="footer__tagline">Objects for Living.</span>
+      <a class="footer__link" href="#privacy">Privacy Policy</a>
+      <a class="footer__link" href="#terms">Terms &amp; Conditions</a>
     </div>
-    <div id="content"></div>
+    <p class="footer__legal">© FORM · Concept store · <!-- app-version:start --><small id="app-version">v3</small><!-- app-version:end --></p>
+  </footer>
+
+  <dialog aria-labelledby="heading">
+    <div class="tools">
+      <button id="back">Back</button>
+      <button id="close">Close</button>
+    </div>
+    <div id="view"></div>
   </dialog>
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        var root = document.documentElement;
+        root.classList.add('js-motion');
+
+        // Trigger hero load sequence on next paint
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.add('is-loaded');
+          });
+        });
+
+        // Scroll reveals for gallery pairs and statements
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+
+              if (el.getAttribute('data-reveal') === 'frame') {
+                var delay = el.getAttribute('data-delay') === '150' ? 1100 : 950;
+                setTimeout(function () {
+                  el.classList.add('is-settled');
+                }, delay);
+              }
+            });
+          }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+          });
+
+          revealNodes.forEach(function (node) {
+            observer.observe(node);
+          });
+        } else {
+          revealNodes.forEach(function (node) {
+            node.classList.add('is-visible', 'is-settled');
+          });
+        }
+
+        // Signature scroll parallax on the centred product row (~20px linear drift)
+        var parallaxRow = document.querySelector('[data-parallax-row]');
+        var parallaxTargets = document.querySelectorAll('[data-parallax-target]');
+
+        if (parallaxRow && parallaxTargets.length) {
+          var ticking = false;
+
+          var updateParallax = function () {
+            ticking = false;
+            var rect = parallaxRow.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            if (rect.bottom < 0 || rect.top > vh) return;
+
+            var progress = (vh - rect.top) / (vh + rect.height);
+            var clamped = Math.max(0, Math.min(1, progress));
+            // Drift upward ~20px across the time the row is in view
+            var offset = (0.5 - clamped) * 20;
+
+            for (var i = 0; i < parallaxTargets.length; i++) {
+              parallaxTargets[i].style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0)';
+            }
+          };
+
+          var onScroll = function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          };
+
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          updateParallax();
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
 </body>
 </html>
