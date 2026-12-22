@@ -1,4 +1,98 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><title>準備中</title><body><main>準備中</main>
-<!-- app-version:start --><small id="app-version">v1</small><!-- app-version:end -->
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FORM — Objects for Living.</title>
+  <meta name="description" content="Discover furniture by FORM, an architect-founded design house. Explore the collection, meet the designers and look inside the workshop.">
+  <link rel="preload" as="image" media="(min-width:651px)" href="assets/hero.webp">
+  <link rel="preload" as="font" type="font/ttf" href="assets/newsreader-400-normal.ttf" crossorigin>
+  <link rel="stylesheet" href="form.css">
+  <script defer src="form.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3"/></symbol>
+  </svg>
+  <a href="#collection" class="skip">Skip to collection</a>
+  <header>
+    <a class="logo" href="#top" aria-label="Form home">FORM</a>
+    <nav aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#materials">Materials</a>
+      <a href="#designers">Designers</a>
+      <a href="#studio">Our Studio</a>
+    </nav>
+    <div class="tools">
+      <button data-open="search" aria-label="Search"><svg><use href="#search"/></svg></button>
+      <button data-open="bag" aria-label="Shopping bag"><svg><use href="#bag"/></svg><span id="count">(0)</span></button>
+      <button data-open="menu" class="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Furniture in three interiors" aria-roledescription="carousel">
+      <div class="scene active"><picture><source media="(max-width:650px)" srcset="assets/chair-portrait.webp"><img src="assets/hero.webp" alt="A walnut armchair with ivory bouclé upholstery in the late afternoon sun" fetchpriority="high"></picture></div>
+      <div class="scene coast" role="img" aria-label="A travertine coffee table overlooking the sea" aria-hidden="true"></div>
+      <div class="scene dusk" role="img" aria-label="A walnut credenza with an opal glass lamp at dusk" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>Objects for<br><em>Living.</em></h1>
+        <a class="line" href="#collection">Explore the collection <svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="controls">
+        <div class="pager">
+          <button class="circle" aria-label="Previous room" data-step="-1"><svg class="back"><use href="#arrow"/></svg></button>
+          <button class="circle" aria-label="Next room" data-step="1"><svg><use href="#arrow"/></svg></button>
+          <span id="position">01</span><span class="track"></span><span>03</span>
+        </div>
+        <button id="featured" data-item="0"><span aria-live="polite">Arc Lounge Chair</span><span class="circle"><svg><use href="#plus"/></svg></span></button>
+      </div>
+    </section>
+    <section id="collection" class="section">
+      <div class="heading"><h2>Selected Objects</h2><button class="line" data-open="collection">Filter collection <svg><use href="#arrow"/></svg></button></div>
+      <div id="products" class="grid"></div>
+    </section>
+    <section id="materials" class="section">
+      <div class="heading"><h2>Material &amp; Craft</h2></div>
+      <div class="features">
+        <button data-story="0"><span class="image story q0" role="img" aria-label="Sanding the walnut rail by hand"></span>
+          <span class="topic">01 &nbsp; / &nbsp; Walnut</span><span class="title">A curve shaped by hand <svg><use href="#arrow"/></svg></span></button>
+        <button data-story="1"><span class="image story q1" role="img" aria-label="Layers of cut travertine in sunlight"></span>
+          <span class="topic">02 &nbsp; / &nbsp; Travertine</span><span class="title">The weight of stone <svg><use href="#arrow"/></svg></span></button>
+      </div>
+    </section>
+    <section id="designers" class="section">
+      <div class="heading"><h2>The Designers</h2></div>
+      <div class="profiles">
+        <button data-person="0"><span class="image story q2" role="img" aria-label="Portrait of Emi Nara"></span>
+          <span><span class="title">Emi Nara</span><span class="topic">Architect, Tokyo</span><span class="line">View profile <svg><use href="#arrow"/></svg></span></span></button>
+        <button data-person="1"><span class="image story q3" role="img" aria-label="Portrait of Luca Orsi"></span>
+          <span><span class="title">Luca Orsi</span><span class="topic">Architect, Milan</span><span class="line">View profile <svg><use href="#arrow"/></svg></span></span></button>
+      </div>
+    </section>
+    <section id="studio">
+      <div class="interior" role="img" aria-label="An oval table next to a linen sofa beneath a window facing the sea"></div>
+      <div><h2>Our Studio</h2>
+        <p>FORM began with two architects and a room that was almost finished. The windows framed a view of the sea. Every chair they brought in sat just a little too high.</p>
+        <p>Emi Nara and Luca Orsi drew a lower one. Today, each piece still begins with a floor plan, a sightline and a question about how a room will be lived in.</p>
+        <button data-item="0" class="line">Discover the Arc chair <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="bottom"><a class="logo" href="#top">FORM</a><a href="#top">Back to top <svg><use href="#arrow"/></svg></a></div>
+    <div class="bottom"><span>© FORM &nbsp; <!-- app-version:start --><small id="app-version">v2</small><!-- app-version:end --></span>
+      <button data-open="about">About this concept store</button></div>
+  </footer>
+  <dialog aria-labelledby="panel-title">
+    <div class="bar">
+      <button type="button" class="return" aria-label="Go back" hidden><svg class="back"><use href="#arrow"/></svg></button>
+      <h2 id="panel-title" tabindex="-1"></h2>
+      <button type="button" class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
